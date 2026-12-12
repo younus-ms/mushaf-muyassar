@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="kfgqpc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المصحف الميسّر المجوّد — Mushaf Muyassar Mujawwad</title>
+  <meta name="description" content="مصحف ميسّر مجوّد: نص القرآن الكريم مع تلوين أحكام التجويد، قراءة مريحة، بحث يعمل دون إنترنت.">
+  <meta name="theme-color" content="#0f5c53">
+  <!-- Everything the reader needs is bundled; no request ever leaves the device. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader" data-i18n="a11y.skip">تخطَّ إلى النص</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1 2 2 0 1 1-4 0 1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14a2 2 0 1 1 0-4 1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.6a2 2 0 1 1 4 0 1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 20.4 10a2 2 0 1 1 0 4 1.6 1.6 0 0 0-1 1z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></symbol>
+    <symbol id="i-arrow-next" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-prev" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a1.5 1.5 0 0 1 0-3h4.5A4.5 4.5 0 0 0 22 9.5C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7" r="1"/></symbol>
+  </svg>
+
+  <header class="appbar" role="banner">
+    <button id="btn-menu" class="icon-btn" type="button" aria-label="القائمة" data-i18n-aria="nav.menu">
+      <svg class="icon"><use href="#i-menu"></use></svg>
+    </button>
+    <div class="appbar__title">
+      <span id="appbar-title" class="appbar__name">المصحف الميسّر المجوّد</span>
+      <span id="appbar-sub" class="appbar__sub"></span>
+    </div>
+    <div class="appbar__actions">
+      <button id="btn-search" class="icon-btn" type="button" aria-label="بحث" data-i18n-aria="nav.search">
+        <svg class="icon"><use href="#i-search"></use></svg>
+      </button>
+      <button id="btn-bookmark" class="icon-btn" type="button" aria-label="العلامات" data-i18n-aria="nav.bookmarks">
+        <svg class="icon"><use href="#i-bookmark"></use></svg>
+      </button>
+      <button id="btn-theme" class="icon-btn" type="button" aria-label="الوضع الليلي" data-i18n-aria="nav.theme">
+        <svg class="icon"><use href="#i-moon"></use></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="الإعدادات" data-i18n-aria="nav.settings">
+        <svg class="icon"><use href="#i-settings"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="resume-banner" class="resume" hidden>
+    <span id="resume-text" class="resume__text"></span>
+    <button id="resume-go" class="btn btn--primary btn--sm" type="button" data-i18n="action.continue">متابعة القراءة</button>
+    <button id="resume-close" class="icon-btn icon-btn--sm" type="button" aria-label="إغلاق" data-i18n-aria="action.close">
+      <svg class="icon"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <main id="main" class="main">
+    <div id="reader" class="reader" tabindex="-1" aria-live="polite"></div>
+    <div id="reader-end" class="reader-end" hidden></div>
+  </main>
+
+  <nav class="bottombar" aria-label="تنقل">
+    <button id="btn-prev" class="btn btn--ghost" type="button">
+      <svg class="icon"><use href="#i-arrow-next"></use></svg><span id="prev-label"></span>
+    </button>
+    <div class="bottombar__center">
+      <span id="pos-page" class="pos"></span>
+      <span id="pos-juz" class="pos pos--muted"></span>
+    </div>
+    <button id="btn-next" class="btn btn--ghost" type="button">
+      <span id="next-label"></span><svg class="icon"><use href="#i-arrow-prev"></use></svg>
+    </button>
+  </nav>
+
+  <div id="scrim" class="scrim" hidden></div>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="التنقل" data-i18n-aria="nav.drawer">
+    <div class="drawer__head">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="surahs" data-i18n="tab.surahs">السور</button>
+        <button class="tab" role="tab" data-tab="juz" data-i18n="tab.juz">الأجزاء</button>
+        <button class="tab" role="tab" data-tab="pages" data-i18n="tab.pages">الصفحات</button>
+        <button class="tab" role="tab" data-tab="bookmarks" data-i18n="tab.bookmarks">العلامات</button>
+      </div>
+      <button id="drawer-close" class="icon-btn" type="button" aria-label="إغلاق" data-i18n-aria="action.close">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <div class="tabpanel" id="panel-surahs">
+        <input id="surah-filter" class="input" type="search" autocomplete="off" placeholder="ابحث عن سورة" data-i18n-placeholder="label.filterSurah">
+        <ol id="surah-list" class="list"></ol>
+      </div>
+      <div class="tabpanel" id="panel-juz" hidden>
+        <ol id="juz-list" class="list list--grid"></ol>
+      </div>
+      <div class="tabpanel" id="panel-pages" hidden>
+        <ol id="page-list" class="list list--grid"></ol>
+      </div>
+      <div class="tabpanel" id="panel-bookmarks" hidden>
+        <ol id="bookmark-list" class="list"></ol>
+        <p id="bookmarks-empty" class="empty" data-i18n="bookmarks.empty">لا توجد علامات بعد. اضغط على النجمة بجانب أي آية.</p>
+      </div>
+    </div>
+  </aside>
+
+  <section id="search-panel" class="sheet" hidden aria-label="بحث" data-i18n-aria="nav.search">
+    <div class="sheet__head">
+      <input id="search-input" class="input input--lg" type="search" autocomplete="off" placeholder="ابحث في المصحف: كلمة أو «عبارة» أو 2:255" data-i18n-placeholder="search.placeholder">
+      <button id="search-close" class="icon-btn" type="button" aria-label="إغلاق" data-i18n-aria="action.close">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <p class="sheet__hint" data-i18n="search.hint">البحث يتجاهل التشكيل وصيغ الألف والهمزة. اكتب «عبارة» بين علامتي تنصيص للبحث عنها كما هي، أو رقم آية مثل 2:255 للانتقال إليها.</p>
+    <div id="search-status" class="sheet__status" aria-live="polite"></div>
+    <ol id="search-results" class="results"></ol>
+  </section>
+
+  <dialog id="settings" class="modal">
+    <form method="dialog" class="modal__inner">
+      <header class="modal__head">
+        <h2 data-i18n="nav.settings">الإعدادات</h2>
+        <button class="icon-btn" value="close" type="submit" aria-label="إغلاق" data-i18n-aria="action.close">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <fieldset class="field">
+          <legend data-i18n="settings.language">لغة الواجهة</legend>
+          <div class="segmented" id="set-language">
+            <button type="button" data-value="ar">العربية</button>
+            <button type="button" data-value="en">English</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend data-i18n="settings.theme">المظهر</legend>
+          <div class="segmented" id="set-theme">
+            <button type="button" data-value="light" data-i18n="settings.theme.light">نهاري</button>
+            <button type="button" data-value="sepia" data-i18n="settings.theme.sepia">ورقي</button>
+            <button type="button" data-value="dark" data-i18n="settings.theme.dark">ليلي</button>
+            <button type="button" data-value="contrast" data-i18n="settings.theme.contrast">تباين عالٍ</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend data-i18n="settings.font">خط المصحف</legend>
+          <div class="segmented" id="set-font">
+            <button type="button" data-value="kfgqpc" data-i18n="settings.font.kfgqpc">خط المجمع</button>
+            <button type="button" data-value="amiri" data-i18n="settings.font.amiri">أميري قرآن</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="set-size" data-i18n="settings.fontSize">حجم الخط</label>
+          <input id="set-size" type="range" min="24" max="72" step="2" value="36">
+          <output id="set-size-out" class="out"></output>
+        </div>
+
+        <div class="field">
+          <label for="set-lh" data-i18n="settings.lineHeight">تباعد الأسطر</label>
+          <input id="set-lh" type="range" min="16" max="30" step="1" value="22">
+          <output id="set-lh-out" class="out"></output>
+        </div>
+
+        <div class="field field--row">
+          <label for="set-tashkeel" data-i18n="settings.tashkeel">إظهار التشكيل</label>
+          <input id="set-tashkeel" type="checkbox" checked>
+        </div>
+        <div class="field field--row">
+          <label for="set-tajweed" data-i18n="settings.tajweed">تلوين أحكام التجويد</label>
+          <input id="set-tajweed" type="checkbox" checked>
+        </div>
+        <div class="field field--row">
+          <label for="set-pages" data-i18n="settings.pageDividers">فواصل الصفحات</label>
+          <input id="set-pages" type="checkbox" checked>
+        </div>
+
+        <div class="field">
+          <span class="legend-title" data-i18n="legend.title">دليل الألوان</span>
+          <ul id="legend" class="legend"></ul>
+        </div>
+
+        <div class="field">
+          <span class="legend-title" data-i18n="settings.data">البيانات والسجل</span>
+          <div class="btnrow">
+            <button id="btn-export-bookmarks" class="btn btn--ghost btn--sm" type="button" data-i18n="settings.exportBookmarks">تصدير العلامات</button>
+            <button id="btn-export-log" class="btn btn--ghost btn--sm" type="button" data-i18n="settings.exportLog">تصدير السجل</button>
+            <button id="btn-reset" class="btn btn--danger btn--sm" type="button" data-i18n="settings.reset">استعادة الإعدادات</button>
+          </div>
+        </div>
+
+        <p class="about" id="about"></p>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/text.js"></script>
+  <script src="js/tajweed.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
