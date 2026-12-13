@@ -47,7 +47,7 @@ npm test                        # اختبارات
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1QZgtdBBBdKym98Pl0FOlmL6yra6-dNeJ
+Packaged builds and binaries are available from the project owner.
 
 - `mushaf-muyassar-v3.zip` نسخة كاملة
 
@@ -96,6 +96,6 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1QZgtdBBBdKym98Pl0FOlmL6yra6-dNeJ
+Packaged builds and binaries are available from the project owner.
 
 - `mushaf-muyassar-v3.zip`: the full build
