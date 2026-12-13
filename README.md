@@ -1,101 +1,87 @@
-# المصحف الميسّر المجوّد / Mushaf Muyassar Mujawwad
+<div dir="rtl">
 
-![screenshot](docs/screenshot.png)
+# المصحف الميسّر المجوّد
+
+</div>
+
+# Mushaf Muyassar Mujawwad
+
+> **مصحف مجوّد ملوّن مجاني يعمل بدون إنترنت، مصمّم ليكون أوضح للقراءة.**
+>
+> A free, offline, colour-coded tajweed mushaf designed to be easier to read.
+
+<div dir="rtl">
+
+## عن المشروع
+
+مصحف مجوّد ملوّن مجاني، مشروع خيري، بيعمل بدون إنترنت على أي جهاز. بيتلوّن أحكام التجويد، وفيه تكبير خط، وتباين عالٍ، ووضع ليلي، وتنقّل بالسور والأجزاء والصفحات، وبحث في النص، وعلامات مرجعية وتصديرها. موجّه للناس اللي بتحتاج قراءة أوضح، ولمن يريد مصحفًا ملوّنًا على الموبايل بدون إعلانات ولا حساب.
+
+</div>
+
+## About
+
+A free, colour-coded tajweed mushaf, a charity project, that works offline on any device. It colours tajweed rules, offers large text, high contrast, a night theme, navigation by surah, juz and page, text search, bookmarks and bookmark export. For readers who need a clearer page and for anyone who wants a colour-coded mushaf on a phone with no ads and no account.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-reader.png" width="440" alt="Reader"><br><sub>قارئ المصحف · Reader</sub></td><td align="center"><img src="docs/screenshots/02-search.png" width="440" alt="Search"><br><sub>البحث في النص · Search</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-settings.png" width="440" alt="Settings and type"><br><sub>الإعدادات والخط · Settings and type</sub></td><td align="center"><img src="docs/screenshots/04-mobile.png" width="440" alt="Mobile view"><br><sub>على الموبايل · Mobile view</sub></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- تلوين أحكام التجويد مع مفتاح شرح
+- تنقّل بالسور والأجزاء والصفحات
+- بحث في نص القرآن
+- تكبير خط وتباين عالٍ ووضع ليلي
+- علامات مرجعية وتصديرها
+- واجهة عربي/إنجليزي، وتطبيق ويب تقدمي يعمل أوفلاين
+
+</div>
+
+## Features
+
+- Tajweed colouring with an explanatory key
+- Navigation by surah, juz and page
+- Search across the Quran text
+- Larger text, high contrast and a night theme
+- Bookmarks with export
+- Arabic/English UI and an offline PWA
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+npm start        # http://localhost:8099
+npm run build    # rebuild data from sources
+```
+
+<div dir="rtl">
+
+النص محفوظ كبيانات في المستودع، فالتشغيل مش محتاج إنترنت.
+
+</div>
+
+The text is stored as data in the repository, so running it needs no internet.
+
+## Tech stack
+
+HTML/CSS/JavaScript, Node.js tooling, PWA / Service Worker
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-قارئ مصحف أوفلاين بتلوين التجويد: نص عثماني بخط حفص، تلوين أحكام التجويد، فهرس سور وأجزاء وصفحات، علامات مرجعية، بحث، وإعدادات قراءة. تطبيق ويب يعمل في المتصفح بدون سيرفر وبدون إنترنت.
-
-الصورة اللي فوق من التشغيل الفعلي: صفحة سورة الفاتحة بتلوين التجويد وأرقام الآيات.
-
-### اللي بيعمل
-
-- نص المصحف كامل (114 سورة) في `app/data/s/`، بخطوط عثمانية محفوظة جوه المشروع.
-- تلوين أحكام التجويد مع مفتاح ألوان (legend) وإمكانية قفله.
-- تبويبات: سور، أجزاء، صفحات، وعلامات مرجعية.
-- بحث في النص.
-- إعدادات: اللغة، الثيم (فاتح، سيبيًا، داكن، تباين عالي)، الخط (KFGQPC عثماني أو Amiri)، التشكيل، والتجويد.
-- تطبيق ويب تقدمي (manifest + service worker) يشتغل أوفلاين.
-
-### التشغيل
-
-```bash
-node tools/serve.mjs            # ثم http://localhost:5173/ (أو البورت اللي تحدده)
-node tools/serve.mjs 5185
-npm run verify                  # فحص البيانات
-npm test                        # اختبارات
-```
-
-أو افتح `app/index.html` مباشرة.
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Node 22.24 لينكس:
-
-- تشغيل `node tools/serve.mjs 5185`، وفتح الصفحة في Chrome headless، وصورة سورة الفاتحة. الصورة فوق من الجلسة دي، وفيها التلوين وأرقام الآيات.
-
-ما اتجرّبش:
-
-- `npm run verify` و`npm test` ما اتشغّلوش في الجلسة دي.
-- مافيش صوت تلاوة ولا تحميل صوتيات في المشروع.
-- ما اتجرّبش على موبايل حقيقي، ولا الطباعة.
-- التلوين التجويدي اتعرض بصريًا، وما اتراجعش مع مقرئ أو مرجع تجويد.
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `mushaf-muyassar-v3.zip` نسخة كاملة
-
----
-
-## English
-
-### What this is
-
-An offline Quran reader with tajweed colour coding: Uthmani text in Hafs, tajweed rule colouring, indexes by surah, juz and page, bookmarks, search, and reading settings. It is a web app that runs in the browser with no server and no internet.
-
-The image above is a real run: the Al-Fatiha page with tajweed colouring and verse numbers.
-
-### What works
-
-- The full text (114 surahs) in `app/data/s/`, with the Uthmani fonts bundled in the project.
-- Tajweed rule colouring with a legend, and a switch to turn it off.
-- Tabs for surahs, juz, pages and bookmarks.
-- Text search.
-- Settings: language, theme (light, sepia, dark, high contrast), font (KFGQPC Uthmani or Amiri), tashkeel, and tajweed.
-- A progressive web app (manifest and service worker) that works offline.
-
-### How to run
-
-```bash
-node tools/serve.mjs            # then http://localhost:5173/ (or the port you pass)
-node tools/serve.mjs 5185
-npm run verify                  # data checks
-npm test                        # tests
-```
-
-Or open `app/index.html` directly.
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Node 22.24 on Linux:
-
-- Ran `node tools/serve.mjs 5185`, opened the page in headless Chrome and captured the Al-Fatiha page. The image above is that session, with colouring and verse numbers.
-
-Not tested:
-
-- `npm run verify` and `npm test` were not run in this session.
-- There is no recitation audio and no audio download in the project.
-- Not tested on a real phone, and printing was not tested.
-- The tajweed colouring was checked visually only, not reviewed with a reciter or a tajweed reference.
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `mushaf-muyassar-v3.zip`: the full build
+</div>
